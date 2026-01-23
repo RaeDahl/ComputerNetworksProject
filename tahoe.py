@@ -6,7 +6,7 @@ import time
 import pandas as pd
 
 # constants
-CSV_FILE = "tcpdata.csv"
+CSV_FILE = "data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
 
 def tcp_tahoe(tcp_data):
