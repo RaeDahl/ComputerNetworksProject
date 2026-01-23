@@ -1,43 +1,64 @@
 # Simulates TCP Tahoe algorithm
 
 # imports
+import csv
+import time
 import pandas as pd
 
 # constants
 CSV_FILE = "tcpdata.csv"
+OUTPUT_PATH = "tahoe_output.csv"
 
 def tcp_tahoe(tcp_data):
-    #iterate through rows in tcp data
-
     # define starting variables
     congestion_window = 1 
     slow_start_threshold = 8
     ack_repeats = 0
+    last_ack = None
 
-    # check for packet loss
-    # This is psuedocode that I'll make functional later
-    # current_ack = row[ack]
-    # if current_ack == last_ack:
-    #   ack_repeats += 1
-    # if ack_repeats >= 3:
-    #   packet_loss = True
-    # else:
-    #   packet_loss = False
-    # last_ack = current_ack
+    # start clock
+    initial_time = time.perf_counter()
 
-    if packet_loss: # TODO: figure out how to detect this
-        # reset values
-        slow_start_threshold = max(congestion_window // 2, 1) # half of congestion window with min of 1
-        congestion_window = 1
+    # init output csv
+    with open(OUTPUT_PATH, mode='w') as output:
+        writer = csv.writer(output)
 
-    else:
-        # update vals
-        if congestion_window < slow_start_threshold:
-            # slow start phase
-            congestion_window *= 2
-        else:
-            # congestion avoidance phase
-            congestion_window += 1
+        # write headers
+        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "time"]
+        writer.writerow(columns)
+
+        # iterate through rows in tcp data
+        for row in tcp_data.iterrows():
+
+            # check for packet loss
+            current_ack = row[ack] # this might not be the right name I'm waiting for updated csv
+            if current_ack == last_ack:
+              ack_repeats += 1
+            if ack_repeats >= 3:
+              packet_loss = True
+            else:
+              packet_loss = False
+            last_ack = current_ack
+
+            if packet_loss:
+                # reset values
+                slow_start_threshold = max(congestion_window // 2, 1) # half of congestion window with min of 1
+                congestion_window = 1
+                phase = "slow start"
+
+            else:
+                # update vals
+                if congestion_window < slow_start_threshold:
+                    phase = "slow start"
+                    congestion_window *= 2
+                else:
+                    phase = "congestion avoidance"
+                    congestion_window += 1
+
+            # update outputs
+            runtime = time.perf_counter() - initial_time
+            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, runtime]
+            writer.writerow(current_row)
 
 def import_csv():
     tcp_data = pd.read_csv(CSV_FILE)
