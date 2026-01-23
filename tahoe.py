@@ -32,22 +32,23 @@ def tcp_tahoe(tcp_data):
 
             # check for packet loss
             current_ack = row[ack] # this might not be the right name I'm waiting for updated csv
+            
             if current_ack == last_ack:
-              ack_repeats += 1
-            if ack_repeats >= 3:
-              packet_loss = True
-              ack_repeats = 0
-            else:
-              packet_loss = False
-            last_ack = current_ack
+                ack_repeats += 1
 
-            if packet_loss:
+            if ack_repeats >= 3:
+              
+                packet_loss = True
+                ack_repeats = 0
+
                 # reset values
                 slow_start_threshold = max(congestion_window // 2, 1) # half of congestion window with min of 1
                 congestion_window = 1
                 phase = "slow start"
 
             else:
+                packet_loss = False
+
                 # update vals
                 if congestion_window < slow_start_threshold:
                     phase = "slow start"
@@ -55,6 +56,8 @@ def tcp_tahoe(tcp_data):
                 else:
                     phase = "congestion avoidance"
                     congestion_window += 1
+ 
+            last_ack = current_ack
 
             # update outputs
             runtime = time.perf_counter() - initial_time
