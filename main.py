@@ -1,10 +1,14 @@
 # goes through the csv and filters out TCP packets, then writes them to a new file
 
+import pyshark
+
 
 
 def parse_data():
     packets = []
     tcPackets = []
+    ipPackets = []
+
     
     dFile = open("data.csv")
     for line in dFile:
@@ -15,6 +19,8 @@ def parse_data():
         packets.append(packet)
         if packet[3] == "TCP":
             tcPackets.append(packet)
+        else:
+            ipPackets.append()
     
     dFile.close()
     return packets, tcPackets
@@ -38,6 +44,8 @@ def main():
         for item in packet:
             tcpFile.write(item + ",")
         tcpFile.write("\n")
+
+    
 
     
     
