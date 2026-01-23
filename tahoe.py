@@ -36,6 +36,7 @@ def tcp_tahoe(tcp_data):
               ack_repeats += 1
             if ack_repeats >= 3:
               packet_loss = True
+              ack_repeats = 0
             else:
               packet_loss = False
             last_ack = current_ack
