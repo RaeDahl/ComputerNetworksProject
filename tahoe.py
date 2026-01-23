@@ -53,6 +53,7 @@ def tcp_tahoe(tcp_data):
                 if congestion_window < slow_start_threshold:
                     phase = "slow start"
                     congestion_window *= 2
+                    
                 else:
                     phase = "congestion avoidance"
                     congestion_window += 1
