@@ -9,7 +9,8 @@ import matplotlib.pyplot as plt
 # constants
 CSV_FILE = "revised_data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
-HOST_IP = 
+HOST_IP = "192.168.10.184"
+SERVER_IP = "192.168.10.196"
 
 def tcp_tahoe(tcp_data):
     # define starting variables
@@ -40,9 +41,8 @@ def tcp_tahoe(tcp_data):
             #print(row)
             current_ack = row['ACK']
             
-            if row["Source"] != HOST_IP: # ignores repeated host ack
-                if current_ack == last_ack:
-                    ack_repeats += 1
+            if current_ack == last_ack and source == SERVER_IP:
+                ack_repeats += 1
 
                 if ack_repeats >= 3:
                 
