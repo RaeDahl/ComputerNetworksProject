@@ -21,6 +21,9 @@ def tcp_tahoe(tcp_data):
     packet_loss = False
     phase = "slow start"
 
+    #init clock
+    start = time.perf_counter()
+
     # init output csv
     with open(OUTPUT_PATH, mode='w') as output:
         writer = csv.writer(output)
@@ -68,7 +71,8 @@ def tcp_tahoe(tcp_data):
             last_ack = current_ack
 
             # update outputs
-            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, num, source, dest, commTime]
+            runtime = time.perf_counter() - start
+            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, num, source, dest, commTime, runtime]
             writer.writerow(current_row)
 
 def import_csv():
