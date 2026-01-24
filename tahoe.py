@@ -5,6 +5,7 @@ import csv
 import time
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 
 # constants
 CSV_FILE = "data.csv"
@@ -38,8 +39,7 @@ def tcp_tahoe(tcp_data):
             commTime = row['Time']
 
             # check for packet loss
-            #print(row)
-            current_ack = row['ACK']
+            current_ack = row[ack] # this might not be the right name I'm waiting for updated csv
             
             if current_ack == last_ack and source == SERVER_IP:
                 ack_repeats += 1
@@ -76,19 +76,6 @@ def tcp_tahoe(tcp_data):
 def import_csv():
     tcp_data = pd.read_csv(CSV_FILE)
     return tcp_data
-
-def display_graph():
-
-    #load output
-    df = pd.read_csv(OUTPUT_PATH)
-
-    #plot CWND vs time
-    plt.figure()
-    plt.plot(df["time"], df["cwnd"])
-    plt.xlabel("Time in seconds")
-    plt.ylabel("CWND")
-    plt.title("TCP Tahoe: CWND vs time")
-    plt.show()
 
 #### MAIN ####
 tcp_data = import_csv()

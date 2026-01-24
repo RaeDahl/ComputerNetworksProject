@@ -46,14 +46,14 @@ for item, row in df.iterrows():
             congestion_window += 1
     results.append({
         "time": time,
-        "stream": stream,
-        "ack": ack,
-        "dup_ack": dup_ack,
-        "dup_ack_num": dup_ack_num,
+        "Stream": stream,
+        "ACK": ack,
+        "Duplicate Ack": dup_ack,
+        "Duplicate ACK #": dup_ack_num,
         "congestion_window": congestion_window,
-        "slow_start_threshold": slow_start_threshold,
-        "state": state,
-        "congestion_event": congestion_event
+        "Slow_Start_Threshold": slow_start_threshold,
+        "State": state,
+        "Congestion_Event": congestion_event
     })
 
 #output
