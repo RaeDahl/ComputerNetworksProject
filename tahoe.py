@@ -79,5 +79,4 @@ def import_csv():
 
 #### MAIN ####
 tcp_data = import_csv()
-print(tcp_data)
 tcp_tahoe(tcp_data)
