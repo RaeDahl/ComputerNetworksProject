@@ -8,6 +8,8 @@ import pandas as pd
 # constants
 CSV_FILE = "data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
+HOST_IP = "192.168.10.184"
+SERVER_IP = "192.168.10.196"
 
 def tcp_tahoe(tcp_data):
     # define starting variables
@@ -38,7 +40,7 @@ def tcp_tahoe(tcp_data):
             #print(row)
             current_ack = row['ACK'] # this might not be the right name I'm waiting for updated csv
             
-            if current_ack == last_ack:
+            if current_ack == last_ack and source == SERVER_IP:
                 ack_repeats += 1
 
             if ack_repeats >= 3:
