@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 # constants
 CSV_FILE = "revised_data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
+HOST_IP = 
 
 def tcp_tahoe(tcp_data):
     # define starting variables
@@ -37,33 +38,34 @@ def tcp_tahoe(tcp_data):
 
             # check for packet loss
             #print(row)
-            current_ack = row['ACK'] # this might not be the right name I'm waiting for updated csv
+            current_ack = row['ACK']
             
-            if current_ack == last_ack:
-                ack_repeats += 1
+            if row["Source"] != HOST_IP: # ignores repeated host ack
+                if current_ack == last_ack:
+                    ack_repeats += 1
 
-            if ack_repeats >= 3:
-              
-                packet_loss = True
-                ack_repeats = 0
+                if ack_repeats >= 3:
+                
+                    packet_loss = True
+                    ack_repeats = 0
 
-                # reset values
-                slow_start_threshold = max(congestion_window // 2, 1) # half of congestion window with min of 1
-                congestion_window = 1
-                phase = "slow start"
-
-            else:
-                packet_loss = False
-
-                # update vals
-                if congestion_window < slow_start_threshold:
+                    # reset values
+                    slow_start_threshold = max(congestion_window // 2, 1) # half of congestion window with min of 1
+                    congestion_window = 1
                     phase = "slow start"
-                    congestion_window *= 2
-                    
+
                 else:
-                    phase = "congestion avoidance"
-                    congestion_window += 1
- 
+                    packet_loss = False
+
+                    # update vals
+                    if congestion_window < slow_start_threshold:
+                        phase = "slow start"
+                        congestion_window *= 2
+
+                    else:
+                        phase = "congestion avoidance"
+                        congestion_window += 1
+    
             last_ack = current_ack
 
             # update outputs
