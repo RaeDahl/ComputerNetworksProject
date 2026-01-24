@@ -4,10 +4,13 @@
 import csv
 import time
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # constants
 CSV_FILE = "data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
+HOST_IP = "192.168.10.184"
+SERVER_IP = "192.168.10.196"
 
 def tcp_tahoe(tcp_data):
     # define starting variables
@@ -24,16 +27,22 @@ def tcp_tahoe(tcp_data):
         writer = csv.writer(output)
 
         # write headers
-        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "time"]
+        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "tcp delta?", "no", "source", "dest", "time"]
         writer.writerow(columns)
 
         # iterate through rows in tcp data
-        for row in tcp_data.iterrows():
+        for index, row in tcp_data.iterrows():
+
+            num = row['No.']
+            source = row['Source']
+            dest = row['Destination']
+            commTime = row['Time']
 
             # check for packet loss
-            current_ack = row[ack] # this might not be the right name I'm waiting for updated csv
+            #print(row)
+            current_ack = row['ACK'] # this might not be the right name I'm waiting for updated csv
             
-            if current_ack == last_ack:
+            if current_ack == last_ack and source == SERVER_IP:
                 ack_repeats += 1
 
             if ack_repeats >= 3:
@@ -62,12 +71,22 @@ def tcp_tahoe(tcp_data):
 
             # update outputs
             runtime = time.perf_counter() - initial_time
-            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, runtime]
+            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, runtime, num, source, dest, commTime]
             writer.writerow(current_row)
 
 def import_csv():
     tcp_data = pd.read_csv(CSV_FILE)
     return tcp_data
+
+df = pd.read_csv(OUTPUT_PATH)
+
+#plot CWND vs time
+plt.figure()
+plt.plot(df["time"], df["cwnd"])
+plt.xlabel("Time in seconds")
+plt.ylabel("CWND")
+plt.title("TCP Tahoe: CWND vs time")
+plt.show()
 
 #### MAIN ####
 tcp_data = import_csv()
