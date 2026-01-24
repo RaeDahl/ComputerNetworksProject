@@ -29,7 +29,7 @@ def tcp_tahoe(tcp_data):
         writer = csv.writer(output)
 
         # write headers
-        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "tcp delta?", "no", "source", "dest", "time"]
+        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "tcp delta?", "no", "source", "dest", "comm_time", "run_time"]
         writer.writerow(columns)
 
         # iterate through rows in tcp data
@@ -85,7 +85,7 @@ def display_graph():
 
     #plot CWND vs time
     plt.figure()
-    plt.plot(df["time"], df["cwnd"])
+    plt.plot(df["comm_time"], df["cwnd"])
     plt.xlabel("Time in seconds")
     plt.ylabel("CWND")
     plt.title("TCP Tahoe: CWND vs time")
