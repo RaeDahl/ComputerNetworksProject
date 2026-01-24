@@ -4,9 +4,10 @@
 import csv
 import time
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # constants
-CSV_FILE = "data.csv"
+CSV_FILE = "revised_data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
 HOST_IP = "192.168.10.184"
 SERVER_IP = "192.168.10.196"
@@ -79,4 +80,5 @@ def import_csv():
 
 #### MAIN ####
 tcp_data = import_csv()
+print(tcp_data)
 tcp_tahoe(tcp_data)
