@@ -78,7 +78,21 @@ def import_csv():
     tcp_data = pd.read_csv(CSV_FILE)
     return tcp_data
 
+def import_tahoe_csv():
+    tahoe_data = pd.read_csv("tahoe_output.csv")
+    return tahoe_data
+
 #### MAIN ####
 tcp_data = import_csv()
-#print(tcp_data)
+
 tcp_tahoe(tcp_data)
+
+tahoe_data = import_tahoe_csv()
+
+
+plt.figure()
+plt.plot(tahoe_data["time"], tahoe_data["cwnd"])
+plt.xlabel("Time in seconds")
+plt.ylabel("bytes in flight")
+plt.title("TCP Tahoe: CWND vs time")
+plt.show()
