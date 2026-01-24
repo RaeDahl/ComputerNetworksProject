@@ -24,11 +24,15 @@ def tcp_tahoe(tcp_data):
         writer = csv.writer(output)
 
         # write headers
-        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "time"]
+        columns = ["ack", "loss", "cwnd", "ssthresh", "phase", "time", "no", "source", "dest"]
         writer.writerow(columns)
 
         # iterate through rows in tcp data
         for index, row in tcp_data.iterrows():
+
+            num = row['No.']
+            source = row['Source']
+            dest = row['Destination']
 
             # check for packet loss
             #print(row)
@@ -63,7 +67,7 @@ def tcp_tahoe(tcp_data):
 
             # update outputs
             runtime = time.perf_counter() - initial_time
-            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, runtime]
+            current_row = [current_ack, packet_loss, congestion_window, slow_start_threshold, phase, runtime, num, source, dest]
             writer.writerow(current_row)
 
 def import_csv():
