@@ -4,6 +4,7 @@
 import csv
 import time
 import pandas as pd
+import matplotlib.pyplot as plt
 
 # constants
 CSV_FILE = "revised_data.csv"
