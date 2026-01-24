@@ -6,7 +6,7 @@ import time
 import pandas as pd
 
 # constants
-CSV_FILE = "tcpdata.csv"
+CSV_FILE = "data.csv"
 OUTPUT_PATH = "tahoe_output.csv"
 
 def tcp_tahoe(tcp_data):
@@ -31,7 +31,7 @@ def tcp_tahoe(tcp_data):
         for row in tcp_data.iterrows():
 
             # check for packet loss
-            current_ack = row[ack] # this might not be the right name I'm waiting for updated csv
+            current_ack = row.loc["ACK"] # this might not be the right name I'm waiting for updated csv
             
             if current_ack == last_ack:
                 ack_repeats += 1
