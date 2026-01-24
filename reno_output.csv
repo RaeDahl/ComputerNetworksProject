@@ -1,4 +1,4 @@
-time,tcp.stream,tcp.ack,dup_ack,dup_ack_num,cwnd,ssthresh,state,congestion_event
+time,stream,ack,dup_ack,dup_ack_num,congestion_window,slow_start_threshold,state,congestion_event
 0.0,0.0,0.0,0.0,0.0,2.0,64.0,slow start,False
 0.105354,0.0,1.0,0.0,0.0,3.0,64.0,slow start,False
 0.105449,0.0,1.0,1.0,1.0,4.0,64.0,slow start,False
